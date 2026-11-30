@@ -20,12 +20,25 @@ POR_DIA = 12  # itens em cada feed de entretenimento
 
 # ---------- Cotação (AwesomeAPI, grátis e sem chave) ----------
 def cotacao(baixar):
+    """AwesomeAPI (comercial, com variação do dia); se ela recusar, Frankfurter (Banco Central Europeu)."""
     try:
         d = json.loads(baixar("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL"))
         moeda = lambda k: {"valor": round(float(d[k]["bid"]), 2), "variacao": round(float(d[k]["pctChange"]), 2)}
         return {"dolar": moeda("USDBRL"), "euro": moeda("EURBRL"), "em": d["USDBRL"]["create_date"][:16]}
     except Exception as e:
-        print(f"  ! cotação falhou: {e}")
+        print(f"  ! cotação (AwesomeAPI) falhou: {e}")
+    try:
+        ini = (date.today() - timedelta(days=10)).isoformat()
+        def moeda(base):
+            serie = json.loads(baixar(f"https://api.frankfurter.dev/v1/{ini}..?base={base}&symbols=BRL"))["rates"]
+            dias = sorted(serie)
+            hoje, antes = serie[dias[-1]]["BRL"], serie[dias[-2]]["BRL"]
+            return {"valor": round(hoje, 2), "variacao": round((hoje / antes - 1) * 100, 2)}, dias[-1]
+        dolar, dia = moeda("USD")
+        euro, _ = moeda("EUR")
+        return {"dolar": dolar, "euro": euro, "em": dia + " 16:00"}
+    except Exception as e:
+        print(f"  ! cotação (Frankfurter) falhou: {e}")
         return None
 
 

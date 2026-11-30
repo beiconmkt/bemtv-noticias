@@ -17,6 +17,7 @@ import re
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -28,7 +29,8 @@ import canais
 RAIZ = Path(__file__).resolve().parent
 SITE = RAIZ / "site"
 CACHE_IA = RAIZ / "cache_ia.json"
-UA = "BemTVNoticias/1.0 (canal de noticias para TVs indoor; Python urllib)"
+# identificação com contato (o Wikimedia pede; a Agência Brasil recusa alguns formatos)
+UA = "Mozilla/5.0 (compatible; BemTVNoticias/1.0; +https://github.com/beiconmkt/bemtv-noticias)"
 BRT = timezone(timedelta(hours=-3))
 CFG = json.loads((RAIZ / "config.json").read_text())
 CATEGORIAS = list(CFG["categorias"])  # os canais de notícias, definidos no config.json
@@ -39,10 +41,23 @@ def log(*a):
     print(*a, file=sys.stderr)
 
 
-def baixar(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        dados = r.read()
+def baixar(url, timeout=30, tentativas=3):
+    """Baixa com novas tentativas: os servidores do GitHub são compartilhados e às vezes
+    levam "muitos pedidos" (429) ou demoram a responder."""
+    for n in range(tentativas):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                dados = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or n == tentativas - 1:
+                raise
+            time.sleep(int(e.headers.get("Retry-After") or 0) or 4 * (n + 1))
+        except (urllib.error.URLError, TimeoutError, OSError):
+            if n == tentativas - 1:
+                raise
+            time.sleep(4 * (n + 1))
     if dados[:2] == b"\x1f\x8b":
         dados = gzip.decompress(dados)
     return dados.lstrip(b"\xef\xbb\xbf \r\n\t")
@@ -377,7 +392,7 @@ def buscar_banco(fonte, busca):
     """Resultados de uma busca, guardados para não repetir o pedido ao banco de fotos."""
     k = (fonte, busca)
     if k not in _BUSCAS:
-        time.sleep(1.0)  # educação com as APIs gratuitas
+        time.sleep(1.5)  # educação com as APIs gratuitas
         _BUSCAS[k] = pexels_lista(busca) if fonte == "pexels" else commons_lista(busca)
     return _BUSCAS[k]
 
@@ -497,9 +512,14 @@ def clima(cfg):
 
 
 def anterior(chave):
-    """Último valor bom, para quando um serviço falha."""
+    """Último valor bom, para quando um serviço falha: o arquivo local ou, no GitHub
+    (que começa sem ele), o que já está publicado no site."""
     try:
         return json.loads((SITE / "noticias.json").read_text()).get(chave)
+    except Exception:
+        pass
+    try:
+        return json.loads(baixar(CFG["site_publicado"].rstrip("/") + "/noticias.json")).get(chave)
     except Exception:
         return None
 
