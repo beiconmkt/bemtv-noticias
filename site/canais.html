@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BemTV · Canais das TVs</title>
+<link rel="icon" href="marca/simbolo.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --papel: #f4ead5; --papel-claro: #fbf5e8; --tinta: #1c1a17; --terra: #b5532f; --mata: #3f5a3a; --amarelo: #fdcc07; --linha: #e2d5b8; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--papel); color: var(--tinta); font: 500 16px/1.5 Figtree, system-ui, sans-serif; padding: 32px 20px 64px; }
+  main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+  header { display: flex; align-items: center; gap: 14px; }
+  header img { height: 64px; }
+  header strong { display: block; font: 600 28px/1 Fraunces, Georgia, serif; }
+  header span { font: 700 12px/1 Figtree, sans-serif; letter-spacing: .3em; text-transform: uppercase; opacity: .6; }
+  h1 { font: 600 34px/1.1 Fraunces, Georgia, serif; }
+  h2 { font: 600 24px/1.2 Fraunces, Georgia, serif; margin-bottom: 12px; }
+  p.ajuda { max-width: 62ch; margin-top: 8px; }
+  .aviso { background: var(--amarelo); border-radius: 16px; padding: 14px 18px; display: none; }
+  .canal { background: var(--papel-claro); border-radius: 20px; padding: 18px 20px; margin-bottom: 12px; }
+  .canal .topo { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .canal b { font: 600 20px/1.2 Fraunces, Georgia, serif; }
+  .canal small { opacity: .65; }
+  .link { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+  .link label { flex: none; width: 62px; font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--terra); }
+  .link input { flex: 1; min-width: 0; border: 1px solid var(--linha); border-radius: 10px; background: #fff; padding: 9px 12px; font: 500 14px ui-monospace, Menlo, monospace; color: var(--tinta); }
+  .link button, .link a { flex: none; border: 0; border-radius: 999px; padding: 9px 16px; font: 700 13px Figtree, sans-serif; cursor: pointer; text-decoration: none; }
+  .link button { background: var(--tinta); color: var(--papel); }
+  .link a { background: var(--linha); color: var(--tinta); }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--terra); outline-offset: 2px; }
+  @media (max-width: 560px) { .link { flex-wrap: wrap; } .link input { flex-basis: 100%; order: 3; } }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="marca/simbolo.png" alt=""><div><strong>Bem<i>TV</i></strong><span>Mídia</span></div></header>
+  <div>
+    <h1>Canais das TVs</h1>
+    <p class="ajuda">No SignX, use o link <b>Tela</b> num conteúdo do tipo página web (URL), na vertical. Use o link <b>RSS</b> só em letreiro ou widget de notícias. Tudo se atualiza sozinho.</p>
+    <p class="ajuda" id="quando"></p>
+  </div>
+  <div class="aviso" id="aviso">Você está vendo a página no computador. Estes links só funcionam nas TVs depois que o canal for publicado na internet.</div>
+  <div id="grupos"></div>
+</main>
+<script>
+(async () => {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  if (["localhost", "127.0.0.1", ""].includes(location.hostname)) document.getElementById("aviso").style.display = "block";
+  const d = await (await fetch("canais.json?t=" + Date.now())).json();
+  document.getElementById("quando").textContent = "Última atualização: " + new Date(d.gerado_em).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" });
+  const link = (rotulo, rel) => {
+    const url = new URL(rel, location.href).href;
+    return `<div class="link"><label>${rotulo}</label><input readonly value="${esc(url)}" aria-label="${rotulo}">
+      <button type="button">Copiar</button><a href="${esc(url)}" target="_blank" rel="noopener">Abrir</a></div>`;
+  };
+  const grupos = [["Prontos para usar", d.especiais], ["Notícias", d.noticias], ["Entretenimento", d.entretenimento], ["Serviços", d.servicos]];
+  document.getElementById("grupos").innerHTML = grupos.map(([titulo, canais]) => `
+    <section style="margin-bottom:28px"><h2>${titulo}${titulo === "Notícias" ? ` (${canais.length} canais)` : ""}</h2>
+    ${canais.map(c => `<div class="canal"><div class="topo"><b>${esc(c.nome)}</b><small>${esc(c.descricao)}${c.itens != null ? " · " + c.itens + " itens" : ""}</small></div>
+      ${link("Tela", c.tela)}${c.rss ? link("RSS", c.rss) : ""}</div>`).join("")}</section>`).join("");
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const campo = b.parentElement.querySelector("input");
+    try { await navigator.clipboard.writeText(campo.value); } catch (x) { campo.select(); document.execCommand("copy"); }
+    b.textContent = "Copiado"; setTimeout(() => b.textContent = "Copiar", 1500);
+  });
+})();
+</script>
+</body>
+</html>

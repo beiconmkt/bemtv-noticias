@@ -1,0 +1,288 @@
+{
+  "canal": "BemTV Notícias",
+  "cidade": "Cunha",
+  "clima": {
+    "nome": "Cunha",
+    "lat": -23.0747,
+    "lon": -44.9597
+  },
+  "fontes": [
+    {
+      "categoria": "cunha",
+      "nome": "Google Notícias",
+      "url": "https://news.google.com/rss/search?q=%22em+Cunha%22+OR+%22Cunha+(SP)%22+OR+%22Cunha,+SP%22+OR+%22de+Cunha%22+when:14d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    },
+    {
+      "categoria": "cunha",
+      "nome": "Google Notícias",
+      "url": "https://news.google.com/rss/search?q=%22Campos+de+Cunha%22+OR+%22Campos+Novos+de+Cunha%22&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    },
+    {
+      "categoria": "cunha",
+      "nome": "Google Notícias",
+      "url": "https://news.google.com/rss/search?q=Cunha+Vale+do+Para%C3%ADba+when:14d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    },
+    {
+      "categoria": "regiao",
+      "nome": "g1 Vale do Paraíba",
+      "url": "https://g1.globo.com/rss/g1/sp/vale-do-paraiba-regiao/"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
+      "categoria": "brasil"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/politica/feed.xml",
+      "categoria": "brasil"
+    },
+    {
+      "nome": "Google Notícias",
+      "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "categoria": "brasil"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml",
+      "categoria": "mundo"
+    },
+    {
+      "nome": "Google Notícias",
+      "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "categoria": "mundo"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+      "categoria": "economia"
+    },
+    {
+      "nome": "Google Notícias",
+      "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "categoria": "economia"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/esportes/feed.xml",
+      "categoria": "esportes"
+    },
+    {
+      "nome": "Google Notícias",
+      "url": "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "categoria": "esportes"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/saude/feed.xml",
+      "categoria": "saude"
+    },
+    {
+      "nome": "Google Notícias",
+      "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "categoria": "saude"
+    },
+    {
+      "nome": "Google Notícias",
+      "url": "https://news.google.com/rss/search?q=agroneg%C3%B3cio+OR+agricultura+OR+pecu%C3%A1ria+when:3d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "categoria": "agro"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/meio-ambiente/feed.xml",
+      "categoria": "agro"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/cultura/feed.xml",
+      "categoria": "cultura"
+    },
+    {
+      "nome": "Google Notícias",
+      "url": "https://news.google.com/rss/search?q=turismo+%22S%C3%A3o+Paulo%22+OR+%22Vale+do+Para%C3%ADba%22+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "categoria": "cultura"
+    },
+    {
+      "nome": "Google Notícias",
+      "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "categoria": "tecnologia"
+    },
+    {
+      "nome": "Google Notícias",
+      "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "categoria": "tecnologia"
+    }
+  ],
+  "filtro_cunha": {
+    "exigir": [
+      "\\b(em|de|para|até|a|no|na|sobre) Cunha\\b",
+      "\\bCunha\\s*[,(\\-–:]\\s*(SP|S\\.P\\.)",
+      "^Cunha\\b",
+      "Campos (Novos )?de Cunha",
+      "\\bcunhense"
+    ],
+    "excluir": [
+      "Cunha Porã",
+      "Flores da Cunha",
+      "Euclides da Cunha",
+      "Rio Grande da Serra",
+      "Eduardo Cunha",
+      "Braga",
+      "Portugal",
+      "Guimarães",
+      "Minho",
+      "nome de Cunha"
+    ]
+  },
+  "regiao_prioridade": [
+    "Cunha",
+    "Guaratinguetá",
+    "Lorena",
+    "Aparecida",
+    "Cachoeira Paulista",
+    "Lagoinha",
+    "São Luiz do Paraitinga",
+    "Paraty",
+    "Piquete",
+    "Canas",
+    "Silveiras",
+    "Areias",
+    "Taubaté"
+  ],
+  "regiao_so_prioridade": false,
+  "filtro_tom": {
+    "ativo": true,
+    "_nota": "TVs ficam em clínicas, padarias e academias. Estas palavras tiram a notícia da tela (ela continua no arquivo noticias.json, marcada como 'pesada').",
+    "palavras": [
+      "morre",
+      "morte",
+      "morto",
+      "morta",
+      "mortes",
+      "mata ",
+      "matou",
+      "assassin",
+      "homicíd",
+      "feminicíd",
+      "estupr",
+      "abuso sexual",
+      "cadáver",
+      "corpo é encontrado",
+      "corpo de ",
+      "velad",
+      "sepultad",
+      "baleado",
+      "esfaque",
+      "tiroteio",
+      "suicíd",
+      "tortura",
+      "pedofil",
+      "massacre",
+      "chacina",
+      "atentado",
+      "matar",
+      "preso",
+      "presa ",
+      "presos",
+      "facç",
+      "perseguição policial",
+      "baleada",
+      "sequestr",
+      "tráfico de",
+      "em coma",
+      "quadro irreversível"
+    ]
+  },
+  "reescrita_ia": {
+    "_nota": "Opcional. Com a variável ANTHROPIC_API_KEY definida, o Claude reescreve título e resumo no tom da BemTV. Sem ela, usa o título original limpo.",
+    "ativo": true,
+    "modelo": "claude-opus-5-5"
+  },
+  "excluir_titulos": {
+    "_nota": "Expressões regulares: títulos que nunca entram (opinião, colunas, vídeo).",
+    "padroes": [
+      "^Opini[aã]o\\b",
+      "^An[aá]lise\\b",
+      "^Coluna\\b",
+      "^Editorial\\b",
+      "^Podcast\\b",
+      "^Ao vivo\\b",
+      "\\bhoróscopo\\b",
+      "\\bloterias?\\b",
+      "\\bMega-Sena\\b",
+      "\\bBBB\\b",
+      "\\bBet\\b",
+      "\\bapostas?\\b",
+      "\\bodds\\b",
+      "\\bpalpites?\\b",
+      "\\btigrinho\\b",
+      "^\\["
+    ]
+  },
+  "fotos": {
+    "_nota": "Fotos dos jornais (g1, Folha etc.) têm direito autoral; numa rede de anúncios o uso é arriscado. Com false, essas notícias recebem foto ilustrativa de banco livre (Pexels ou Wikimedia) ou foto própria de site/fotos/.",
+    "fotos_do_veiculo": false
+  },
+  "categorias": {
+    "cunha": {
+      "nome": "Cunha",
+      "descricao": "Notícias de Cunha e Campos de Cunha",
+      "max": 12,
+      "dias": 10
+    },
+    "regiao": {
+      "nome": "Região",
+      "descricao": "Vale do Paraíba, com as cidades vizinhas na frente",
+      "max": 12,
+      "dias": 3
+    },
+    "brasil": {
+      "nome": "Brasil",
+      "descricao": "Principais notícias do país",
+      "max": 10,
+      "dias": 2
+    },
+    "mundo": {
+      "nome": "Mundo",
+      "descricao": "O que acontece lá fora",
+      "max": 10,
+      "dias": 2
+    },
+    "economia": {
+      "nome": "Economia",
+      "descricao": "Preços, dinheiro, emprego e negócios",
+      "max": 10,
+      "dias": 3
+    },
+    "esportes": {
+      "nome": "Esportes",
+      "descricao": "Futebol e outras modalidades",
+      "max": 10,
+      "dias": 2
+    },
+    "saude": {
+      "nome": "Saúde",
+      "descricao": "Saúde e bem-estar",
+      "max": 10,
+      "dias": 4
+    },
+    "agro": {
+      "nome": "Agro e meio ambiente",
+      "descricao": "Campo, produção e natureza",
+      "max": 10,
+      "dias": 4
+    },
+    "cultura": {
+      "nome": "Cultura e turismo",
+      "descricao": "Arte, eventos e passeios",
+      "max": 10,
+      "dias": 5
+    },
+    "tecnologia": {
+      "nome": "Tecnologia e ciência",
+      "descricao": "Novidades e descobertas",
+      "max": 10,
+      "dias": 3
+    }
+  }
+}

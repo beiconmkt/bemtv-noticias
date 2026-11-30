@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><filter id="mao" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g filter="url(#mao)"><path d="M300 40C420 30 548 110 560 250C574 400 486 548 330 562C170 576 50 470 40 320C30 170 160 50 300 40Z" fill="#F4EAD5"/>
+<circle cx="276" cy="262" r="130" fill="#FDCC07" transform="translate(16 14)"/>
+<circle cx="262" cy="250" r="130" fill="none" stroke="#1C1A17" stroke-width="14"/>
+<path d="M356 346L470 462" stroke="#B5532F" stroke-width="46" stroke-linecap="round" transform="translate(10 8)"/>
+<path d="M356 346L470 462" stroke="#1C1A17" stroke-width="14" stroke-linecap="round"/>
+<path d="M176 252C210 206 240 192 262 192C284 192 314 206 348 252C314 298 284 312 262 312C240 312 210 298 176 252Z" fill="none" stroke="#1C1A17" stroke-width="11" stroke-linejoin="round"/>
+<circle cx="262" cy="252" r="30" fill="#1C1A17"/>
+<circle cx="272" cy="242" r="8" fill="#F4EAD5"/>
+</g></svg>

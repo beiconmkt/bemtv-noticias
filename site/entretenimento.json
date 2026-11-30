@@ -1,0 +1,850 @@
+{
+ "_nota": "Conteúdo de entretenimento das telas. Edite à vontade: cada item aparece numa entrada de 10 a 15 segundos. Quiz: 'certa' é a posição da resposta certa (0, 1 ou 2). Não coloque número ou fato que você não tenha certeza.",
+ "quiz": [
+  {
+   "pergunta": "Cunha faz divisa com qual estado?",
+   "opcoes": [
+    "Minas Gerais",
+    "Rio de Janeiro",
+    "Paraná"
+   ],
+   "certa": 1,
+   "explica": "A Serra do Mar separa Cunha de Paraty, no Rio."
+  },
+  {
+   "pergunta": "Os fornos da cerâmica de Cunha vêm de qual país?",
+   "opcoes": [
+    "Japão",
+    "Itália",
+    "Portugal"
+   ],
+   "certa": 0,
+   "explica": "O forno noborigama é uma técnica japonesa."
+  },
+  {
+   "pergunta": "Qual rodovia liga Cunha a Guaratinguetá?",
+   "opcoes": [
+    "Dutra",
+    "Paulo Virgínio",
+    "Carvalho Pinto"
+   ],
+   "certa": 1,
+   "explica": "É a SP-171, a Rodovia Paulo Virgínio."
+  },
+  {
+   "pergunta": "Qual é o maior planeta do Sistema Solar?",
+   "opcoes": [
+    "Saturno",
+    "Terra",
+    "Júpiter"
+   ],
+   "certa": 2,
+   "explica": "Júpiter é maior que todos os outros planetas juntos."
+  },
+  {
+   "pergunta": "Qual é o maior oceano do mundo?",
+   "opcoes": [
+    "Atlântico",
+    "Pacífico",
+    "Índico"
+   ],
+   "certa": 1,
+   "explica": "O Pacífico cobre cerca de um terço do planeta."
+  },
+  {
+   "pergunta": "Quem pintou a Mona Lisa?",
+   "opcoes": [
+    "Leonardo da Vinci",
+    "Van Gogh",
+    "Picasso"
+   ],
+   "certa": 0,
+   "explica": "Ela está no Museu do Louvre, em Paris."
+  },
+  {
+   "pergunta": "Qual é a capital da Austrália?",
+   "opcoes": [
+    "Sydney",
+    "Melbourne",
+    "Camberra"
+   ],
+   "certa": 2,
+   "explica": "Sydney é a maior cidade, mas a capital é Camberra."
+  },
+  {
+   "pergunta": "Em que ano o Brasil declarou a independência?",
+   "opcoes": [
+    "1822",
+    "1889",
+    "1500"
+   ],
+   "certa": 0,
+   "explica": "Foi em 7 de setembro de 1822."
+  },
+  {
+   "pergunta": "Qual é o animal terrestre mais rápido?",
+   "opcoes": [
+    "Leão",
+    "Guepardo",
+    "Cavalo"
+   ],
+   "certa": 1,
+   "explica": "O guepardo passa dos 100 km/h em arrancadas curtas."
+  },
+  {
+   "pergunta": "Quantos lados tem um hexágono?",
+   "opcoes": [
+    "5",
+    "6",
+    "8"
+   ],
+   "certa": 1,
+   "explica": "Hexa vem do grego e quer dizer seis."
+  },
+  {
+   "pergunta": "Qual é o símbolo químico do ouro?",
+   "opcoes": [
+    "Ou",
+    "Go",
+    "Au"
+   ],
+   "certa": 2,
+   "explica": "Vem do latim aurum."
+  },
+  {
+   "pergunta": "Qual planeta é conhecido como planeta vermelho?",
+   "opcoes": [
+    "Marte",
+    "Vênus",
+    "Mercúrio"
+   ],
+   "certa": 0,
+   "explica": "A cor vem do óxido de ferro no solo."
+  },
+  {
+   "pergunta": "Quantos ossos tem o corpo de um adulto?",
+   "opcoes": [
+    "106",
+    "206",
+    "306"
+   ],
+   "certa": 1,
+   "explica": "O bebê nasce com mais; alguns se fundem com o tempo."
+  },
+  {
+   "pergunta": "Qual é o maior país da América do Sul?",
+   "opcoes": [
+    "Argentina",
+    "Brasil",
+    "Peru"
+   ],
+   "certa": 1,
+   "explica": "O Brasil ocupa quase metade do continente."
+  },
+  {
+   "pergunta": "De que cor é a barriga do bem-te-vi?",
+   "opcoes": [
+    "Azul",
+    "Vermelha",
+    "Amarela"
+   ],
+   "certa": 2,
+   "explica": "Amarela, com a faixa branca na cabeça."
+  },
+  {
+   "pergunta": "Qual destes é um mamífero?",
+   "opcoes": [
+    "Golfinho",
+    "Tubarão",
+    "Pinguim"
+   ],
+   "certa": 0,
+   "explica": "O golfinho respira ar e amamenta os filhotes."
+  },
+  {
+   "pergunta": "Quantos minutos tem um dia?",
+   "opcoes": [
+    "1.440",
+    "1.240",
+    "1.000"
+   ],
+   "certa": 0,
+   "explica": "24 horas vezes 60 minutos."
+  },
+  {
+   "pergunta": "Qual é a língua oficial do México?",
+   "opcoes": [
+    "Português",
+    "Inglês",
+    "Espanhol"
+   ],
+   "certa": 2,
+   "explica": "O México é o país com mais falantes de espanhol."
+  },
+  {
+   "pergunta": "Que instrumento mede a temperatura?",
+   "opcoes": [
+    "Barômetro",
+    "Termômetro",
+    "Bússola"
+   ],
+   "certa": 1,
+   "explica": "O barômetro mede a pressão do ar."
+  },
+  {
+   "pergunta": "Qual é a estrela mais próxima da Terra?",
+   "opcoes": [
+    "O Sol",
+    "Sírius",
+    "Alfa Centauri"
+   ],
+   "certa": 0,
+   "explica": "O Sol também é uma estrela."
+  },
+  {
+   "pergunta": "Qual fruta é usada para fazer guacamole?",
+   "opcoes": [
+    "Manga",
+    "Abacate",
+    "Kiwi"
+   ],
+   "certa": 1,
+   "explica": "O guacamole é um prato mexicano."
+  },
+  {
+   "pergunta": "Quantas cores tem o arco-íris?",
+   "opcoes": [
+    "5",
+    "7",
+    "9"
+   ],
+   "certa": 1,
+   "explica": "Vermelho, laranja, amarelo, verde, azul, anil e violeta."
+  },
+  {
+   "pergunta": "Quantos jogadores um time de futebol põe em campo?",
+   "opcoes": [
+    "10",
+    "11",
+    "12"
+   ],
+   "certa": 1,
+   "explica": "Dez na linha e o goleiro."
+  },
+  {
+   "pergunta": "Qual é a capital do Brasil?",
+   "opcoes": [
+    "Rio de Janeiro",
+    "São Paulo",
+    "Brasília"
+   ],
+   "certa": 2,
+   "explica": "Brasília foi inaugurada em 1960."
+  },
+  {
+   "pergunta": "Qual gás as plantas absorvem na fotossíntese?",
+   "opcoes": [
+    "Gás carbônico",
+    "Oxigênio",
+    "Hidrogênio"
+   ],
+   "certa": 0,
+   "explica": "Elas pegam gás carbônico e soltam oxigênio."
+  },
+  {
+   "pergunta": "Quantos dias tem um ano bissexto?",
+   "opcoes": [
+    "364",
+    "365",
+    "366"
+   ],
+   "certa": 2,
+   "explica": "O dia a mais é 29 de fevereiro."
+  },
+  {
+   "pergunta": "Quem escreveu Dom Casmurro?",
+   "opcoes": [
+    "Jorge Amado",
+    "Machado de Assis",
+    "Monteiro Lobato"
+   ],
+   "certa": 1,
+   "explica": "Machado publicou o romance em 1899."
+  },
+  {
+   "pergunta": "Qual é o menor estado do Brasil?",
+   "opcoes": [
+    "Sergipe",
+    "Alagoas",
+    "Espírito Santo"
+   ],
+   "certa": 0,
+   "explica": "Sergipe fica no Nordeste."
+  },
+  {
+   "pergunta": "Qual animal é símbolo da sabedoria?",
+   "opcoes": [
+    "Raposa",
+    "Coruja",
+    "Elefante"
+   ],
+   "certa": 1,
+   "explica": "A ligação vem da Grécia antiga."
+  },
+  {
+   "pergunta": "Água ferve a quantos graus ao nível do mar?",
+   "opcoes": [
+    "90 °C",
+    "100 °C",
+    "120 °C"
+   ],
+   "certa": 1,
+   "explica": "Na serra ela ferve um pouco antes."
+  },
+  {
+   "pergunta": "Qual é o maior mamífero do mundo?",
+   "opcoes": [
+    "Elefante",
+    "Baleia-azul",
+    "Girafa"
+   ],
+   "certa": 1,
+   "explica": "A baleia-azul passa dos 20 metros."
+  },
+  {
+   "pergunta": "Quantos lados tem um triângulo?",
+   "opcoes": [
+    "3",
+    "4",
+    "5"
+   ],
+   "certa": 0,
+   "explica": "Tri quer dizer três."
+  },
+  {
+   "pergunta": "Qual árvore dá o pinhão?",
+   "opcoes": [
+    "Ipê",
+    "Araucária",
+    "Jatobá"
+   ],
+   "certa": 1,
+   "explica": "A araucária é o pinheiro-do-paraná."
+  },
+  {
+   "pergunta": "Qual é o nome do filhote da galinha?",
+   "opcoes": [
+    "Pinto",
+    "Potro",
+    "Bezerro"
+   ],
+   "certa": 0,
+   "explica": "Potro é do cavalo, bezerro é da vaca."
+  },
+  {
+   "pergunta": "Em que continente fica o Egito?",
+   "opcoes": [
+    "Ásia",
+    "África",
+    "Europa"
+   ],
+   "certa": 1,
+   "explica": "Uma parte pequena fica na Ásia."
+  },
+  {
+   "pergunta": "Qual o instrumento de Luiz Gonzaga?",
+   "opcoes": [
+    "Viola",
+    "Sanfona",
+    "Pandeiro"
+   ],
+   "certa": 1,
+   "explica": "O Rei do Baião e sua sanfona."
+  },
+  {
+   "pergunta": "Qual destes é uma fruta cítrica?",
+   "opcoes": [
+    "Banana",
+    "Laranja",
+    "Maçã"
+   ],
+   "certa": 1,
+   "explica": "Laranja, limão e tangerina são cítricas."
+  }
+ ],
+ "curiosidade": [
+  {
+   "tema": "Cunha",
+   "texto": "Cunha fica na Serra do Mar, na divisa com Paraty. A estrada desce a serra até o litoral do Rio."
+  },
+  {
+   "tema": "Cunha",
+   "texto": "Cunha é um dos polos de cerâmica de alta temperatura do Brasil, com fornos noborigama de origem japonesa."
+  },
+  {
+   "tema": "Cunha",
+   "texto": "Da Pedra da Macela, em dia limpo, dá para ver o mar e a baía de Paraty lá de cima."
+  },
+  {
+   "tema": "Cunha",
+   "texto": "Cunha tem um núcleo do Parque Estadual da Serra do Mar, com trilhas, cachoeiras e Mata Atlântica."
+  },
+  {
+   "tema": "Cunha",
+   "texto": "Os campos de lavanda de Cunha viraram um dos passeios mais fotografados da serra."
+  },
+  {
+   "tema": "Bem-te-vi",
+   "texto": "O bem-te-vi ganhou esse nome porque o canto dele parece dizer o próprio nome: bem-te-vi!"
+  },
+  {
+   "tema": "Natureza",
+   "texto": "O mel bem guardado praticamente não estraga. Já acharam mel comestível em tumbas do Egito antigo."
+  },
+  {
+   "tema": "Natureza",
+   "texto": "O polvo tem três corações e sangue azul."
+  },
+  {
+   "tema": "Natureza",
+   "texto": "Para a botânica, a banana é uma baga. O morango, não."
+  },
+  {
+   "tema": "Natureza",
+   "texto": "As abelhas se comunicam dançando: a dança mostra às outras onde estão as flores."
+  },
+  {
+   "tema": "Natureza",
+   "texto": "O beija-flor é a única ave que consegue voar para trás."
+  },
+  {
+   "tema": "Espaço",
+   "texto": "A luz do Sol leva cerca de 8 minutos para chegar até a Terra."
+  },
+  {
+   "tema": "Espaço",
+   "texto": "Na Lua não tem vento: as pegadas dos astronautas continuam lá."
+  },
+  {
+   "tema": "Espaço",
+   "texto": "Um dia em Vênus dura mais que um ano em Vênus."
+  },
+  {
+   "tema": "Corpo humano",
+   "texto": "Você pisca, em média, de 15 a 20 vezes por minuto. Diante de telas, bem menos."
+  },
+  {
+   "tema": "Corpo humano",
+   "texto": "As digitais são únicas: nem gêmeos idênticos têm as mesmas."
+  },
+  {
+   "tema": "Corpo humano",
+   "texto": "O osso mais forte do corpo é o fêmur, o osso da coxa."
+  },
+  {
+   "tema": "Brasil",
+   "texto": "O Brasil é o maior produtor de café do mundo há mais de 150 anos."
+  },
+  {
+   "tema": "Brasil",
+   "texto": "O Rio Amazonas despeja tanta água no mar que, a quilômetros da costa, a água ainda é doce."
+  },
+  {
+   "tema": "Brasil",
+   "texto": "O Brasil é o único país da América do Sul que tem o português como língua oficial."
+  },
+  {
+   "tema": "Comida",
+   "texto": "O pão de queijo nasceu em Minas Gerais, feito com polvilho porque a farinha de trigo era rara."
+  },
+  {
+   "tema": "Comida",
+   "texto": "A pipoca estoura porque a água dentro do milho vira vapor e rompe a casca."
+  },
+  {
+   "tema": "Natureza",
+   "texto": "Os girassóis jovens acompanham o Sol durante o dia."
+  },
+  {
+   "tema": "Natureza",
+   "texto": "A araucária pode viver centenas de anos."
+  },
+  {
+   "tema": "Natureza",
+   "texto": "O tamanduá não tem dentes: ele usa a língua comprida para pegar formigas."
+  },
+  {
+   "tema": "Natureza",
+   "texto": "Os golfinhos dormem com metade do cérebro de cada vez."
+  },
+  {
+   "tema": "Natureza",
+   "texto": "A coruja não consegue mover os olhos: ela gira a cabeça."
+  },
+  {
+   "tema": "Espaço",
+   "texto": "Júpiter tem uma tempestade maior que a Terra, a Grande Mancha Vermelha."
+  },
+  {
+   "tema": "Espaço",
+   "texto": "O Sol concentra quase toda a massa do Sistema Solar."
+  },
+  {
+   "tema": "Corpo humano",
+   "texto": "O coração adulto bate cerca de 100 mil vezes por dia."
+  },
+  {
+   "tema": "Corpo humano",
+   "texto": "A pele é o maior órgão do corpo humano."
+  },
+  {
+   "tema": "Brasil",
+   "texto": "O pau-brasil deu nome ao país."
+  },
+  {
+   "tema": "Brasil",
+   "texto": "O Pantanal é uma das maiores áreas úmidas do mundo."
+  },
+  {
+   "tema": "Comida",
+   "texto": "O pinhão é a semente da araucária, muito comum na Serra no outono e inverno."
+  },
+  {
+   "tema": "Comida",
+   "texto": "A mandioca já era cultivada por povos indígenas muito antes da chegada dos europeus."
+  },
+  {
+   "tema": "Palavras",
+   "texto": "A palavra 'cafuné' não tem tradução direta em muitas línguas."
+  },
+  {
+   "tema": "Bem-te-vi",
+   "texto": "O bem-te-vi é comum em quase todo o Brasil e se adapta bem às cidades."
+  }
+ ],
+ "dica": [
+  {
+   "tema": "Saúde",
+   "titulo": "Descanse os olhos",
+   "texto": "A cada 20 minutos de tela, olhe para algo a 6 metros por 20 segundos."
+  },
+  {
+   "tema": "Saúde",
+   "titulo": "Água ao alcance",
+   "texto": "Deixe uma garrafinha por perto. Quem vê a água lembra de beber."
+  },
+  {
+   "tema": "Saúde",
+   "titulo": "Levante a cada hora",
+   "texto": "Uma caminhada de 5 minutos já ajuda a circulação de quem trabalha sentado."
+  },
+  {
+   "tema": "Saúde",
+   "titulo": "Protetor também no frio",
+   "texto": "Na serra o sol queima mesmo com friozinho e céu nublado."
+  },
+  {
+   "tema": "Segurança",
+   "titulo": "Golpe do Pix",
+   "texto": "Pedido de dinheiro por mensagem? Ligue para a pessoa antes de transferir."
+  },
+  {
+   "tema": "Segurança",
+   "titulo": "Rua alagada, não",
+   "texto": "Não atravesse rua ou ponte com água corrente, a pé ou de carro."
+  },
+  {
+   "tema": "Segurança",
+   "titulo": "Serra com chuva",
+   "texto": "Na estrada de serra, reduza a velocidade e acenda o farol baixo."
+  },
+  {
+   "tema": "Segurança",
+   "titulo": "Senha forte",
+   "texto": "Use uma frase como senha e ative a verificação em duas etapas no WhatsApp."
+  },
+  {
+   "tema": "Casa",
+   "titulo": "Economize energia",
+   "texto": "Tire da tomada o que fica em modo de espera: TV, micro-ondas, carregador."
+  },
+  {
+   "tema": "Casa",
+   "titulo": "Banho mais curto",
+   "texto": "Desligue o chuveiro enquanto se ensaboa. Água e luz agradecem."
+  },
+  {
+   "tema": "Casa",
+   "titulo": "Geladeira organizada",
+   "texto": "Não encha demais: o ar frio precisa circular para conservar bem."
+  },
+  {
+   "tema": "Casa",
+   "titulo": "Fogão a lenha seguro",
+   "texto": "Deixe sempre uma janela aberta para o ar circular."
+  },
+  {
+   "tema": "Dinheiro",
+   "titulo": "Anote os gastos",
+   "texto": "Uma semana anotando tudo já mostra para onde o dinheiro vai."
+  },
+  {
+   "tema": "Dinheiro",
+   "titulo": "Compre do vizinho",
+   "texto": "Comprar no comércio de Cunha faz o dinheiro girar aqui mesmo."
+  },
+  {
+   "tema": "Bem-estar",
+   "titulo": "Respire fundo",
+   "texto": "Inspire em 4 segundos, segure 4, solte em 4. Repita três vezes."
+  },
+  {
+   "tema": "Bem-estar",
+   "titulo": "Menos tela à noite",
+   "texto": "Desligue o celular meia hora antes de dormir. O sono vem mais fácil."
+  },
+  {
+   "tema": "Saúde",
+   "titulo": "Lave bem as mãos",
+   "texto": "20 segundos com água e sabão, principalmente antes de comer."
+  },
+  {
+   "tema": "Saúde",
+   "titulo": "Durma no horário",
+   "texto": "Deitar e levantar sempre na mesma hora ajuda o corpo a descansar."
+  },
+  {
+   "tema": "Saúde",
+   "titulo": "Vacina em dia",
+   "texto": "Leve a caderneta ao posto e confira se falta alguma dose."
+  },
+  {
+   "tema": "Segurança",
+   "titulo": "Link estranho",
+   "texto": "Não clique em link de prêmio ou boleto que chegou sem você pedir."
+  },
+  {
+   "tema": "Segurança",
+   "titulo": "Farol aceso",
+   "texto": "Na neblina da serra use farol baixo, nunca o alto."
+  },
+  {
+   "tema": "Segurança",
+   "titulo": "Criança na cadeirinha",
+   "texto": "Mesmo no trajeto curto, use o cinto e a cadeirinha."
+  },
+  {
+   "tema": "Casa",
+   "titulo": "Combate à dengue",
+   "texto": "Esvazie pratinhos de plantas e tampe a caixa d'água."
+  },
+  {
+   "tema": "Casa",
+   "titulo": "Descarte certo",
+   "texto": "Pilhas e remédios vencidos têm ponto de coleta. Não jogue no lixo comum."
+  },
+  {
+   "tema": "Dinheiro",
+   "titulo": "Compare o preço",
+   "texto": "Antes de comprar parcelado, pergunte o preço à vista."
+  },
+  {
+   "tema": "Dinheiro",
+   "titulo": "Reserva de emergência",
+   "texto": "Guardar um pouco todo mês evita dívida na hora do aperto."
+  },
+  {
+   "tema": "Negócios",
+   "titulo": "Responda rápido",
+   "texto": "Cliente que manda mensagem quer resposta no mesmo dia."
+  },
+  {
+   "tema": "Negócios",
+   "titulo": "Vitrine limpa",
+   "texto": "Uma oferta em destaque vende mais que dez misturadas."
+  },
+  {
+   "tema": "Bem-estar",
+   "titulo": "Sol da manhã",
+   "texto": "Alguns minutos de sol cedo ajudam a regular o sono."
+  }
+ ],
+ "pergunta": [
+  {
+   "pergunta": "Qual é o seu lugar favorito em Cunha?"
+  },
+  {
+   "pergunta": "Cachoeira ou mirante: qual você escolhe no fim de semana?"
+  },
+  {
+   "pergunta": "Qual é a comida que tem a cara de Cunha?"
+  },
+  {
+   "pergunta": "Pinhão cozido ou na chapa?"
+  },
+  {
+   "pergunta": "Frio da serra: você ama ou só aguenta?"
+  },
+  {
+   "pergunta": "Que passeio em Cunha todo visitante precisa fazer?"
+  },
+  {
+   "pergunta": "Café coado ou expresso?"
+  },
+  {
+   "pergunta": "Qual música não pode faltar numa festa em Cunha?"
+  },
+  {
+   "pergunta": "Qual comércio de Cunha você indica de olhos fechados?"
+  },
+  {
+   "pergunta": "Doce de leite ou goiabada?"
+  },
+  {
+   "pergunta": "Qual é o melhor programa para um dia de chuva em Cunha?"
+  },
+  {
+   "pergunta": "Quem faz a melhor comida da sua família?"
+  },
+  {
+   "pergunta": "Praia de Paraty ou fogão a lenha na serra?"
+  },
+  {
+   "pergunta": "Qual foi a última coisa boa que aconteceu na sua semana?"
+  },
+  {
+   "pergunta": "Que música lembra a sua infância?"
+  },
+  {
+   "pergunta": "Café da manhã reforçado ou só um cafezinho?"
+  },
+  {
+   "pergunta": "O que você faria com um dia inteiro livre?"
+  },
+  {
+   "pergunta": "Qual cheiro lembra Cunha para você?"
+  },
+  {
+   "pergunta": "Qual prato não pode faltar no Natal?"
+  },
+  {
+   "pergunta": "Cachorro, gato ou passarinho?"
+  }
+ ],
+ "ditado": [
+  {
+   "texto": "Água mole em pedra dura, tanto bate até que fura."
+  },
+  {
+   "texto": "De grão em grão, a galinha enche o papo."
+  },
+  {
+   "texto": "Quem não é visto não é lembrado."
+  },
+  {
+   "texto": "Devagar se vai ao longe."
+  },
+  {
+   "texto": "Em terra de cego, quem tem um olho é rei."
+  },
+  {
+   "texto": "Mais vale um pássaro na mão do que dois voando."
+  },
+  {
+   "texto": "Quem planta, colhe."
+  },
+  {
+   "texto": "A pressa é inimiga da perfeição."
+  },
+  {
+   "texto": "Deus ajuda quem cedo madruga."
+  },
+  {
+   "texto": "Cada macaco no seu galho."
+  },
+  {
+   "texto": "Quem espera sempre alcança."
+  },
+  {
+   "texto": "Santo de casa não faz milagre."
+  },
+  {
+   "texto": "Em boca fechada não entra mosquito."
+  },
+  {
+   "texto": "Uma andorinha só não faz verão."
+  },
+  {
+   "texto": "O barato sai caro."
+  },
+  {
+   "texto": "Quem tem boca vai a Roma."
+  },
+  {
+   "texto": "Casa de ferreiro, espeto de pau."
+  },
+  {
+   "texto": "A união faz a força."
+  },
+  {
+   "texto": "Saco vazio não para em pé."
+  },
+  {
+   "texto": "Gato escaldado tem medo de água fria."
+  },
+  {
+   "texto": "Antes tarde do que nunca."
+  },
+  {
+   "texto": "Quem com ferro fere, com ferro será ferido."
+  },
+  {
+   "texto": "Filho de peixe, peixinho é."
+  },
+  {
+   "texto": "Cão que ladra não morde."
+  },
+  {
+   "texto": "Pimenta nos olhos dos outros é refresco."
+  },
+  {
+   "texto": "Nem tudo que reluz é ouro."
+  },
+  {
+   "texto": "Camarão que dorme a onda leva."
+  },
+  {
+   "texto": "Quem conta um conto aumenta um ponto."
+  },
+  {
+   "texto": "De pequenino é que se torce o pepino."
+  },
+  {
+   "texto": "Quem semeia vento colhe tempestade."
+  },
+  {
+   "texto": "Apressado come cru."
+  },
+  {
+   "texto": "Mais vale prevenir do que remediar."
+  },
+  {
+   "texto": "Cavalo dado não se olha os dentes."
+  },
+  {
+   "texto": "O seguro morreu de velho."
+  },
+  {
+   "texto": "Quando um não quer, dois não brigam."
+  },
+  {
+   "texto": "A ocasião faz o ladrão."
+  },
+  {
+   "texto": "Longe dos olhos, perto do coração."
+  },
+  {
+   "texto": "Para bom entendedor, meia palavra basta."
+  }
+ ]
+}
