@@ -209,9 +209,11 @@ def classificar(itens, cfg):
         grupo = [i for i in saida if i["categoria"] == cat and not i["pesada"]]
         if cat == "regiao":  # cidades vizinhas de Cunha primeiro
             grupo.sort(key=lambda i: (not i.get("perto"), -i["_dt"].timestamp()))
-        else:  # notícia com foto própria livre (Agência Brasil) na frente, sem deixar notícia velha
+        else:  # notícia com foto real na frente, sem deixar notícia velha
             limite = agora - timedelta(hours=36)
-            grupo.sort(key=lambda i: (not (i["_foto_livre"] and i["_dt"] > limite), -i["_dt"].timestamp()))
+            veiculo = cfg.get("fotos", {}).get("fotos_do_veiculo", False)
+            tem_foto = lambda i: i["_foto_livre"] or (veiculo and bool(i["_foto_feed"]))
+            grupo.sort(key=lambda i: (not (tem_foto(i) and i["_dt"] > limite), -i["_dt"].timestamp()))
         final += grupo[: cfg["categorias"][cat]["max"]]
     pesadas = [i for i in saida if i["pesada"]]
     return final, pesadas
@@ -306,7 +308,7 @@ def reescrever(itens, cfg):
 
 # ---------- Fotos ----------
 # Ordem: foto livre do feed (Agência Brasil) › fotos próprias em site/fotos/<categoria>/ ›
-# foto do veículo (só se "fotos_do_veiculo" estiver ligado) › Pexels (com PEXELS_API_KEY) ›
+# foto do veículo, do feed ou da página da notícia (só se "fotos_do_veiculo" estiver ligado) › Pexels (com PEXELS_API_KEY) ›
 # Wikimedia Commons (sem cadastro). Fotos de banco vão marcadas como "imagem ilustrativa".
 
 CACHE_FOTOS = RAIZ / "cache_fotos.json"
@@ -434,6 +436,20 @@ def commons_lista(busca):
     return boas
 
 
+def foto_da_pagina(link):
+    """Foto de destaque (og:image) da própria página da notícia, para quando o feed não manda."""
+    if not link or "news.google.com" in link:
+        return None
+    link = urllib.parse.quote(link, safe=":/?&=#%+@,;~")  # endereços com acento (DW)
+    html = baixar(link, timeout=15, tentativas=1)[:300000].decode("utf-8", "replace")
+    for padrao in (r'<meta[^>]+property=["\']og:image["\'][^>]*content=["\']([^"\']+)',
+                   r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*property=["\']og:image["\']'):
+        m = re.search(padrao, html, re.IGNORECASE)
+        if m and m.group(1).startswith("http"):
+            return m.group(1).replace("&amp;", "&")
+    return None
+
+
 def fotos_locais(categoria):
     pasta = SITE / "fotos" / categoria
     if not pasta.is_dir():
@@ -443,6 +459,16 @@ def fotos_locais(categoria):
 
 def colocar_fotos(itens, cfg, buscas_ia):
     cache = json.loads(CACHE_FOTOS.read_text()) if CACHE_FOTOS.exists() else {}
+
+    def foto_pagina(i):
+        try:
+            url = foto_da_pagina(i["link"])
+        except Exception as e:
+            log(f"  ! foto da página falhou ({i['fonte']}): {e}")
+            return False
+        if url:
+            cache[i["id"]] = {"url": url, "credito": f"Foto: {i['fonte']}", "ilustrativa": False}
+        return bool(url)
     usar_veiculo = cfg.get("fotos", {}).get("fotos_do_veiculo", False)
     for i in itens:
         foto = None
@@ -450,6 +476,10 @@ def colocar_fotos(itens, cfg, buscas_ia):
             foto = {"url": i["_foto_feed"], "credito": f"Foto: {i['fonte']}", "ilustrativa": False}
         elif i["_foto_feed"] and usar_veiculo:
             foto = {"url": i["_foto_feed"], "credito": f"Foto: {i['fonte']}", "ilustrativa": False}
+        elif usar_veiculo and i["id"] in cache and not cache[i["id"]].get("ilustrativa", True):
+            foto = cache[i["id"]]
+        elif usar_veiculo and "news.google.com" not in i["link"] and foto_pagina(i):
+            foto = cache[i["id"]]
         elif fotos_locais(i["categoria"]) and i["categoria"] == "cunha":
             foto = {"url": escolhe(fotos_locais("cunha"), i["id"]), "credito": "Foto: BemTV", "ilustrativa": True}
         elif i["id"] in cache:
