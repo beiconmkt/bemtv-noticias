@@ -30,6 +30,38 @@
   .link button { background: var(--tinta); color: var(--papel); }
   .link a { background: var(--linha); color: var(--tinta); }
   button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--terra); outline-offset: 2px; }
+  .ver { flex: none; border: 0; border-radius: 999px; padding: 8px 16px; font: 700 13px Figtree, sans-serif; cursor: pointer; background: var(--amarelo); color: var(--tinta); }
+  .canal .acoes { display: flex; align-items: center; gap: 12px; }
+  dialog { border: 0; padding: 0; border-radius: 24px; background: var(--papel); color: var(--tinta); width: min(980px, 96vw); max-height: 94vh; box-shadow: 0 30px 80px -20px rgba(28,26,23,.5); }
+  dialog::backdrop { background: rgba(23,20,15,.6); }
+  .modal { display: flex; flex-direction: column; max-height: 94vh; }
+  .modal header { justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--linha); }
+  .modal header b { font: 600 24px/1.2 Fraunces, Georgia, serif; }
+  .modal .fechar { border: 0; background: var(--linha); border-radius: 999px; width: 40px; height: 40px; font: 700 20px/1 Figtree, sans-serif; cursor: pointer; }
+  .corpo { display: flex; gap: 24px; padding: 22px; overflow: auto; }
+  .tv { flex: none; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .tv .moldura { width: min(330px, 40vh * .5625 * 1.4); aspect-ratio: 9 / 16; background: #17140f; border-radius: 18px; padding: 8px; box-sizing: content-box; }
+  .tv iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; display: block; background: #17140f; }
+  .tv button { border: 0; border-radius: 999px; padding: 10px 18px; font: 700 14px Figtree, sans-serif; cursor: pointer; background: var(--tinta); color: var(--papel); }
+  .tv small { opacity: .65; text-align: center; max-width: 330px; }
+  .itens { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .itens h3 { font: 600 20px/1.2 Fraunces, Georgia, serif; margin-bottom: 4px; }
+  .item { display: flex; gap: 12px; background: var(--papel-claro); border-radius: 16px; padding: 12px; }
+  .item img { flex: none; width: 96px; height: 72px; object-fit: cover; border-radius: 10px; background: var(--linha); }
+  .item b { display: block; font: 600 16px/1.3 Figtree, sans-serif; }
+  .item p { font-size: 14px; opacity: .75; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .ajustes { background: var(--papel-claro); border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; }
+  .ajustes h2 { margin: 0; }
+  .ajustes .linha { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+  .ajustes .linha > span { font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--terra); min-width: 150px; }
+  .ajustes label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { padding: 7px 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--linha); font-weight: 600; font-size: 14px; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips label:has(input:checked) { background: var(--tinta); color: var(--papel); box-shadow: none; }
+  .chips label:has(input:focus-visible) { outline: 3px solid var(--terra); outline-offset: 2px; }
+  .ajustes small { opacity: .7; }
+  @media (max-width: 720px) { .corpo { flex-direction: column; align-items: center; } .itens { width: 100%; } }
   @media (max-width: 560px) { .link { flex-wrap: wrap; } .link input { flex-basis: 100%; order: 3; } }
 </style>
 </head>
@@ -42,26 +74,96 @@
     <p class="ajuda" id="quando"></p>
   </div>
   <div class="aviso" id="aviso">Você está vendo a página no computador. Estes links só funcionam nas TVs depois que o canal for publicado na internet.</div>
+  <section class="ajustes" aria-labelledby="aj-titulo">
+    <h2 id="aj-titulo">Ajustes das telas</h2>
+    <div class="linha"><span>Tempo de cada peça</span><div class="chips" id="aj-dur">
+      </div></div>
+    <div class="linha"><span>Letreiro de manchetes</span><label><input type="checkbox" id="aj-letreiro"> Mostrar as manchetes rolando embaixo da tela</label></div>
+    <div class="linha"><span>Notícias no Mix</span><div class="chips" id="aj-cats"></div></div>
+    <small>Os links de Tela abaixo já saem com estes ajustes. Use no SignX o mesmo tempo que a peça tem na playlist. Se mudar um ajuste depois, copie o link de novo.</small>
+  </section>
   <div id="grupos"></div>
 </main>
+<dialog id="previa" aria-labelledby="previa-titulo">
+  <div class="modal">
+    <header><b id="previa-titulo"></b><button class="fechar" type="button" aria-label="Fechar">×</button></header>
+    <div class="corpo">
+      <div class="tv">
+        <div class="moldura"><iframe id="previa-tela" title="Prévia da tela"></iframe></div>
+        <button type="button" id="previa-proxima">Próxima peça</button>
+        <small>É assim que aparece na TV. Cada vez que o SignX abre o link, entra a peça seguinte.</small>
+      </div>
+      <div class="itens" id="previa-itens"></div>
+    </div>
+  </div>
+</dialog>
 <script>
 (async () => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   if (["localhost", "127.0.0.1", ""].includes(location.hostname)) document.getElementById("aviso").style.display = "block";
   const d = await (await fetch("canais.json?t=" + Date.now())).json();
   document.getElementById("quando").textContent = "Última atualização: " + new Date(d.gerado_em).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" });
+  const AJ = JSON.parse(localStorage.getItem("bemtv-ajustes") || "null") || { dur: 12, letreiro: false, cats: ["cunha", "regiao", "brasil", "mundo"] };
+  const CATS = [["cunha", "Cunha"], ["regiao", "Região"], ["brasil", "Brasil"], ["mundo", "Mundo"], ["economia", "Economia"], ["esportes", "Esportes"], ["saude", "Saúde"], ["agro", "Agro"], ["cultura", "Cultura"], ["tecnologia", "Tecnologia"]];
+  document.getElementById("aj-dur").innerHTML = [8, 10, 12, 15, 20, 30].map(n =>
+    `<label><input type="radio" name="dur" value="${n}"${n === AJ.dur ? " checked" : ""}>${n} s</label>`).join("");
+  document.getElementById("aj-cats").innerHTML = CATS.map(([id, nome]) =>
+    `<label><input type="checkbox" value="${id}"${AJ.cats.includes(id) ? " checked" : ""}>${nome}</label>`).join("");
+  document.getElementById("aj-letreiro").checked = AJ.letreiro;
+  const comAjustes = c => {
+    const u = new URL(c.tela, location.href);
+    if (AJ.dur !== 12) u.searchParams.set("dur", AJ.dur);
+    if (AJ.letreiro) u.searchParams.set("letreiro", "1");
+    if (c.id === "mix" && AJ.cats.join() !== "cunha,regiao,brasil,mundo") u.searchParams.set("cats", AJ.cats.join(","));
+    return u.href;
+  };
+  document.querySelector(".ajustes").addEventListener("change", () => {
+    AJ.dur = +document.querySelector("#aj-dur input:checked").value;
+    AJ.letreiro = document.getElementById("aj-letreiro").checked;
+    const marcadas = [...document.querySelectorAll("#aj-cats input:checked")].map(i => i.value);
+    AJ.cats = marcadas.length ? marcadas : ["cunha"];
+    localStorage.setItem("bemtv-ajustes", JSON.stringify(AJ));
+    desenhar();
+  });
   const link = (rotulo, rel) => {
     const url = new URL(rel, location.href).href;
     return `<div class="link"><label>${rotulo}</label><input readonly value="${esc(url)}" aria-label="${rotulo}">
       <button type="button">Copiar</button><a href="${esc(url)}" target="_blank" rel="noopener">Abrir</a></div>`;
   };
   const grupos = [["Prontos para usar", d.especiais], ["Notícias", d.noticias], ["Entretenimento", d.entretenimento], ["Serviços", d.servicos]];
-  document.getElementById("grupos").innerHTML = grupos.map(([titulo, canais]) => `
+  const desenhar = () => document.getElementById("grupos").innerHTML = grupos.map(([titulo, canais]) => `
     <section style="margin-bottom:28px"><h2>${titulo}${titulo === "Notícias" ? ` (${canais.length} canais)` : ""}</h2>
-    ${canais.map(c => `<div class="canal"><div class="topo"><b>${esc(c.nome)}</b><small>${esc(c.descricao)}${c.itens != null ? " · " + c.itens + " itens" : ""}</small></div>
-      ${link("Tela", c.tela)}${c.rss ? link("RSS", c.rss) : ""}</div>`).join("")}</section>`).join("");
+    ${canais.map(c => `<div class="canal"><div class="topo"><b>${esc(c.nome)}</b><div class="acoes"><small>${esc(c.descricao)}${c.itens != null ? " · " + c.itens + " itens" : ""}</small><button type="button" class="ver" data-id="${esc(c.id)}">Ver conteúdo</button></div></div>
+      ${link("Tela", comAjustes(c))}${c.rss ? link("RSS", c.rss) : ""}</div>`).join("")}</section>`).join("");
+  desenhar();
+  const todos = [...d.especiais, ...d.noticias, ...d.entretenimento, ...d.servicos];
+  const dlg = document.getElementById("previa"), quadro = document.getElementById("previa-tela"), lista = document.getElementById("previa-itens");
+  let atualTela = "";
+  async function abrir(c) {
+    document.getElementById("previa-titulo").textContent = c.nome;
+    atualTela = comAjustes(c);
+    quadro.src = atualTela;
+    lista.innerHTML = "<h3>O que está no canal agora</h3><p>Carregando…</p>";
+    dlg.showModal();
+    if (!c.rss) { lista.innerHTML = "<h3>O que está no canal agora</h3><p>Este canal mistura notícias e entretenimento. Use “Próxima peça” para ver cada uma.</p>"; return; }
+    try {
+      const xml = new DOMParser().parseFromString(await (await fetch(c.rss + "?t=" + Date.now())).text(), "text/xml");
+      const itens = [...xml.querySelectorAll("item")];
+      const txt = (el, sel) => el.querySelector(sel)?.textContent || "";
+      lista.innerHTML = `<h3>O que está no canal agora (${itens.length})</h3>` + (itens.length ? itens.map(i => {
+        const foto = i.querySelector("enclosure")?.getAttribute("url");
+        return `<div class="item">${foto ? `<img src="${esc(foto)}" alt="" loading="lazy">` : ""}<div><b>${esc(txt(i, "title"))}</b><p>${esc(txt(i, "description"))}</p></div></div>`;
+      }).join("") : "<p>Nada neste canal no momento. Ele se enche na próxima atualização.</p>");
+    } catch (x) { lista.innerHTML = "<h3>O que está no canal agora</h3><p>Não deu para carregar a lista agora.</p>"; }
+  }
+  dlg.addEventListener("close", () => { quadro.src = "about:blank"; });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelector(".fechar").addEventListener("click", () => dlg.close());
+  document.getElementById("previa-proxima").addEventListener("click", () => { quadro.src = "about:blank"; setTimeout(() => quadro.src = atualTela, 50); });
   document.addEventListener("click", async e => {
-    const b = e.target.closest("button"); if (!b) return;
+    const v = e.target.closest(".ver");
+    if (v) { abrir(todos.find(c => c.id === v.dataset.id)); return; }
+    const b = e.target.closest(".link button"); if (!b) return;
     const campo = b.parentElement.querySelector("input");
     try { await navigator.clipboard.writeText(campo.value); } catch (x) { campo.select(); document.execCommand("copy"); }
     b.textContent = "Copiado"; setTimeout(() => b.textContent = "Copiar", 1500);
